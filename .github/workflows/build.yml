@@ -1,4 +1,4 @@
-name: Build DeathSound
+name: Build DeathSound (Spigot plugin)
 
 on:
   push:
@@ -16,9 +16,10 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - run: mvn -B clean package
+      - name: Build Spigot plugin
+        run: mvn -B clean package
       - uses: actions/upload-artifact@v6
         with:
-          name: DeathSound
-          path: target/DeathSound.jar
+          name: DeathSound-Spigot
+          path: target/DeathSound-1.0.2-Spigot.jar
           if-no-files-found: error
